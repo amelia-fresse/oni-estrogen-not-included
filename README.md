@@ -4,7 +4,9 @@ An Oxygen Not Included mod that replaces every mention of **Oxygen** in the game
 
 Polluted Estrogen, Estrogen Diffuser, Estrogen Mask, Liquid Estrogen, the Estrogen overlay, and so on.
 
-Purely cosmetic: element IDs, tags, saves and gameplay are untouched, so you can add or remove it from any save. Works with the base game and with Spaced Out!.
+Purely cosmetic: it only changes display text, never element IDs, tags, saves or gameplay. It is meant for the base game and Spaced Out!.
+
+> **Status:** not yet tested in-game. The text rewrite is checked offline against every string in the game (see below), but the in-game wiring hasn't been confirmed yet.
 
 ## What changes
 - Every visible `Oxygen` / `oxygen` / `OXYGEN` in the game's own strings becomes `Estrogen` / `estrogen` / `ESTROGEN`.
