@@ -2,7 +2,7 @@
 
 An Oxygen Not Included mod that replaces every mention of **Oxygen** in the game's text with **Estrogen**.
 
-Polluted Estrogen, Estrogen Diffuser, Estrogen Mask, Liquid Estrogen, the Estrogen overlay, and so on.
+Polluted Estrogen, Estrogen Diffuser, Estrogen Mask, Liquid Estrogen, the Estrogen overlay, and so on. Oxylite becomes **Estrolite** and Oxyfern becomes **Estrofern**.
 
 Purely cosmetic: it only changes display text, never element IDs, tags, saves or gameplay. It is meant for the base game and Spaced Out!.
 
@@ -10,10 +10,11 @@ Purely cosmetic: it only changes display text, never element IDs, tags, saves or
 
 ## What changes
 - Every visible `Oxygen` / `oxygen` / `OXYGEN` in the game's own strings becomes `Estrogen` / `estrogen` / `ESTROGEN`.
+- `Oxylite` becomes `Estrolite` and `Oxyfern` becomes `Estrofern` (same case handling).
 - Rich-text tags and placeholders are left alone, so codex links (`<link="OXYGEN">`) and styles keep working.
 
 ## What doesn't
-- Names that only start with "Oxy" (Oxylite, Oxyfern) and words like Deoxidizer are left as they are.
+- Other "oxy" words, like Deoxidizer, are left as they are.
 - Text in non-English translations is left as it is (English words in them still get replaced).
 - Art, such as the main-menu logo, isn't changed.
 - Text added by other mods isn't changed.

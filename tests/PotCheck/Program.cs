@@ -1,5 +1,5 @@
 // Offline check: run Estrogenizer over every string in the game's .pot/.po files and verify
-// that tags and placeholders are untouched and no English "oxygen" is left in visible text.
+// that tags and placeholders are untouched and no English "oxygen", "oxylite" or "oxyfern" is left in visible text.
 // Usage: dotnet run --project tests/PotCheck -- <path to StreamingAssets/strings>
 using System.Text;
 using System.Text.RegularExpressions;
@@ -24,11 +24,12 @@ foreach (string file in Directory.GetFiles(dir).Where(f => f.EndsWith(".pot") ||
         var after = tokenRx.Matches(r).Select(m => m.Value).ToList();
         if (!before.SequenceEqual(after)) Fail(ctx, "tags/placeholders changed", s, r);
         string visible = tokenRx.Replace(r, "");
-        if (visible.Contains("oxygen", StringComparison.OrdinalIgnoreCase)) Fail(ctx, "oxygen left in visible text", s, r);
+        foreach (string word in new[] { "oxygen", "oxylite", "oxyfern" })
+            if (visible.Contains(word, StringComparison.OrdinalIgnoreCase)) Fail(ctx, word + " left in visible text", s, r);
     }
     Console.WriteLine($"{Path.GetFileName(file)}: {strings.Count} strings, {changed} rewritten");
     if (field == "msgid")
-        foreach (var (ctx, s) in strings.Where(p => p.ctx is "STRINGS.ELEMENTS.OXYGEN.NAME" or "STRINGS.EQUIPMENT.PREFABS.OXYGEN_MASK.EFFECT" or "STRINGS.COLONY_ACHIEVEMENTS.MISC.BASIC_PUMPING"))
+        foreach (var (ctx, s) in strings.Where(p => p.ctx is "STRINGS.ELEMENTS.OXYGEN.NAME" or "STRINGS.ELEMENTS.OXYROCK.NAME" or "STRINGS.CREATURES.SPECIES.OXYFERN.NAME" or "STRINGS.EQUIPMENT.PREFABS.OXYGEN_MASK.EFFECT" or "STRINGS.COLONY_ACHIEVEMENTS.MISC.BASIC_PUMPING"))
             Console.WriteLine($"  {ctx}\n    {s}\n -> {Estrogenizer.Rewrite(s)}");
 }
 

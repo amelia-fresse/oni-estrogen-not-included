@@ -17,7 +17,7 @@ namespace EstrogenNotIncluded
 
         public static string Rewrite(string text)
         {
-            if (string.IsNullOrEmpty(text) || text.IndexOf("xygen", StringComparison.OrdinalIgnoreCase) < 0)
+            if (string.IsNullOrEmpty(text) || text.IndexOf("oxy", StringComparison.OrdinalIgnoreCase) < 0)
                 return text;
 
             var sb = new StringBuilder(text.Length + 16);
@@ -38,7 +38,13 @@ namespace EstrogenNotIncluded
             return plain
                 .Replace("OXYGEN", "ESTROGEN")
                 .Replace("Oxygen", "Estrogen")
-                .Replace("oxygen", "estrogen");
+                .Replace("oxygen", "estrogen")
+                .Replace("OXYLITE", "ESTROLITE")
+                .Replace("Oxylite", "Estrolite")
+                .Replace("oxylite", "estrolite")
+                .Replace("OXYFERN", "ESTROFERN")
+                .Replace("Oxyfern", "Estrofern")
+                .Replace("oxyfern", "estrofern");
         }
     }
 }
