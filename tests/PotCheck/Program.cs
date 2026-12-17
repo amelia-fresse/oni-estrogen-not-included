@@ -9,6 +9,8 @@ string dir = args.Length > 0 ? args[0] : Path.Combine(Environment.GetEnvironment
     ".local/share/Steam/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/StreamingAssets/strings");
 
 var tokenRx = new Regex(@"<[^<>]*>|\{[^{}]*\}");
+var o2Rx = new Regex(@"(?<![A-Za-z0-9_])O[2\u2082](?![0-9])");
+var co2Rx = new Regex(@"CO(<sub>2</sub>|2|\u2082)");
 int failures = 0;
 
 foreach (string file in Directory.GetFiles(dir).Where(f => f.EndsWith(".pot") || f.EndsWith(".po")).OrderBy(f => f))
@@ -26,10 +28,13 @@ foreach (string file in Directory.GetFiles(dir).Where(f => f.EndsWith(".pot") ||
         string visible = tokenRx.Replace(r, "");
         foreach (string word in new[] { "oxygen", "oxylite", "oxyfern" })
             if (visible.Contains(word, StringComparison.OrdinalIgnoreCase)) Fail(ctx, word + " left in visible text", s, r);
+        if (field == "msgid" && o2Rx.IsMatch(visible)) Fail(ctx, "O2 symbol left in visible text", s, r);
+        if (field == "msgid" && visible.Contains("Air Systems")) Fail(ctx, "Air Systems left", s, r);
+        if (co2Rx.Matches(s).Count != co2Rx.Matches(r).Count) Fail(ctx, "CO2 changed", s, r);
     }
     Console.WriteLine($"{Path.GetFileName(file)}: {strings.Count} strings, {changed} rewritten");
     if (field == "msgid")
-        foreach (var (ctx, s) in strings.Where(p => p.ctx is "STRINGS.ELEMENTS.OXYGEN.NAME" or "STRINGS.ELEMENTS.OXYROCK.NAME" or "STRINGS.CREATURES.SPECIES.OXYFERN.NAME" or "STRINGS.EQUIPMENT.PREFABS.OXYGEN_MASK.EFFECT" or "STRINGS.COLONY_ACHIEVEMENTS.MISC.BASIC_PUMPING"))
+        foreach (var (ctx, s) in strings.Where(p => p.ctx is "STRINGS.ELEMENTS.OXYGEN.NAME" or "STRINGS.ELEMENTS.OXYGEN.DESC" or "STRINGS.ELEMENTS.OXYROCK.DESC" or "STRINGS.RESEARCH.TECHS.IMPROVEDOXYGEN.NAME" or "STRINGS.ELEMENTS.OXYROCK.NAME" or "STRINGS.CREATURES.SPECIES.OXYFERN.NAME" or "STRINGS.EQUIPMENT.PREFABS.OXYGEN_MASK.EFFECT" or "STRINGS.COLONY_ACHIEVEMENTS.MISC.BASIC_PUMPING"))
             Console.WriteLine($"  {ctx}\n    {s}\n -> {Estrogenizer.Rewrite(s)}");
 }
 

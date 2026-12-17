@@ -11,6 +11,8 @@ Purely cosmetic: it only changes display text, never element IDs, tags, saves or
 ## What changes
 - Every visible `Oxygen` / `oxygen` / `OXYGEN` in the game's own strings becomes `Estrogen` / `estrogen` / `ESTROGEN`.
 - `Oxylite` becomes `Estrolite` and `Oxyfern` becomes `Estrofern` (same case handling).
+- The chemical symbol O₂ becomes E₂ (estradiol). CO₂ is left alone.
+- The "Air Systems" research becomes "Estrogen Systems".
 - Rich-text tags and placeholders are left alone, so codex links (`<link="OXYGEN">`) and styles keep working.
 
 ## What doesn't
