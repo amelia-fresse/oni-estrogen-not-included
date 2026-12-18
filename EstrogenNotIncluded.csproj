@@ -31,15 +31,22 @@
     <Reference Include="Assembly-CSharp-firstpass" HintPath="$(GameManaged)/Assembly-CSharp-firstpass.dll" Private="false" />
     <Reference Include="UnityEngine" HintPath="$(GameManaged)/UnityEngine.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManaged)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(GameManaged)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameManaged)/UnityEngine.UI.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
     <None Update="mod.yaml;mod_info.yaml;preview.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="DeployMod" AfterTargets="Build" Condition="'$(DeployMod)' == 'true'">
     <Copy SourceFiles="$(TargetPath);$(TargetDir)mod.yaml;$(TargetDir)mod_info.yaml;$(TargetDir)preview.png"
           DestinationFolder="$(DeployFolder)" />
+    <ItemGroup>
+      <DeployAssets Include="$(TargetDir)assets/*.png" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DeployAssets)" DestinationFolder="$(DeployFolder)/assets" />
     <Message Importance="high" Text="EstrogenNotIncluded deployed to $(DeployFolder)" />
   </Target>
 

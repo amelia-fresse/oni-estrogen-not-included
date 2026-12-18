@@ -11,6 +11,7 @@ namespace EstrogenNotIncluded
         public override void OnLoad(Harmony harmony)
         {
             base.OnLoad(harmony);
+            LogoSwapper.AssetsFolder = System.IO.Path.Combine(path, "assets");
             // DLL mods load before Localization.Initialize. English never calls OverloadStrings,
             // so rewrite once now; translations are handled by the OverloadStrings postfix.
             LocStringRewriter.RewriteAll("OnLoad");
