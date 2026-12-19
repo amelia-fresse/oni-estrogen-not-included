@@ -20,6 +20,9 @@
 
     <!-- Where ONI looks for local dev mods -->
     <ModsFolder Condition="'$(ModsFolder)' == '' and '$(OS)' == 'Windows_NT'">$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods</ModsFolder>
+    <!-- Linux: prefer the Proton prefix when the game runs under Proton, else the native Linux build's folder -->
+    <ProtonModsFolder>$(HOME)/.local/share/Steam/steamapps/compatdata/457140/pfx/drive_c/users/steamuser/Documents/Klei/OxygenNotIncluded/mods</ProtonModsFolder>
+    <ModsFolder Condition="'$(ModsFolder)' == '' and Exists('$(ProtonModsFolder)')">$(ProtonModsFolder)</ModsFolder>
     <ModsFolder Condition="'$(ModsFolder)' == ''">$(HOME)/.config/unity3d/Klei/Oxygen Not Included/mods</ModsFolder>
     <DeployFolder>$(ModsFolder)/Dev/EstrogenNotIncluded</DeployFolder>
     <DeployMod Condition="'$(DeployMod)' == ''">true</DeployMod>

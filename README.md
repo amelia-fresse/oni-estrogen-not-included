@@ -8,7 +8,7 @@ Polluted Estrogen, Estrogen Diffuser, Estrogen Mask, Liquid Estrogen, the Estrog
 
 Purely cosmetic: it only changes display text, never element IDs, tags, saves or gameplay. It is meant for the base game and Spaced Out!.
 
-> **Status:** not yet tested in-game. The text rewrite is checked offline against every string in the game (see below), but the in-game wiring hasn't been confirmed yet.
+> **Status:** tested in game on build 766861 with Spaced Out!: 278 strings rewritten and the logo swapped.
 
 ## What changes
 - Every visible `Oxygen` / `oxygen` / `OXYGEN` in the game's own strings becomes `Estrogen` / `estrogen` / `ESTROGEN`.
@@ -29,6 +29,7 @@ Requires the .NET SDK (any version that can build `netstandard2.1`) and the game
 
 ```sh
 dotnet build -c Release                 # builds and copies the mod into mods/Dev/EstrogenNotIncluded
+                                        # (on Linux, the Proton prefix's mods folder if it exists)
 dotnet build -c Release -p:DeployMod=false
 dotnet build -p:GameFolder=/path/to/OxygenNotIncluded
 ```
